@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Información · ALU Simulador Educativo</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body class="page-info">
+
+  <!-- NAVEGACIÓN -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-logo">ALU</span>
+      <span class="nav-subtitle">Simulador Educativo</span>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="informacion.html" class="active">Información</a></li>
+      <li><a href="simulador.html">Simulador</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="page-header-content">
+      <div class="breadcrumb">Arquitectura de Computadoras → ALU</div>
+      <h1>¿Qué es la <span class="accent">ALU</span>?</h1>
+      <p>La Unidad Aritmético-Lógica es el componente fundamental de todo procesador. Aquí encontrarás todo lo que necesitas saber.</p>
+    </div>
+  </header>
+
+  <main class="info-main">
+
+    <!-- SECCIÓN 1: QUÉ ES LA ALU -->
+    <section class="info-section">
+      <div class="info-section-inner">
+        <div class="info-text">
+          <div class="section-tag">Definición</div>
+          <h2>¿Qué es una ALU?</h2>
+          <p>
+            La <strong>Unidad Aritmético-Lógica</strong> (ALU, por sus siglas en inglés: <em>Arithmetic Logic Unit</em>) es el circuito digital combinacional que realiza todas las operaciones matemáticas y lógicas dentro de un procesador.
+          </p>
+          <p>
+            Es considerada el "núcleo computacional" de la CPU. Sin la ALU, un procesador sería incapaz de realizar cualquier cálculo o tomar decisiones lógicas. Cada instrucción que ejecuta un programa moderno pasa, en algún momento, por este componente.
+          </p>
+          <p>
+            Fue conceptualizada por primera vez por <strong>John von Neumann</strong> en 1945, dentro de su arquitectura de computadora que definió el diseño estándar moderno.
+          </p>
+        </div>
+        <div class="info-visual">
+          <div class="cpu-diagram">
+            <div class="cpu-box">
+              <div class="cpu-label">CPU</div>
+              <div class="cpu-inner">
+                <div class="cpu-block cu">CU</div>
+                <div class="cpu-block alu highlight-block">
+                  ALU
+                  <span class="highlight-arrow">← Aquí</span>
+                </div>
+                <div class="cpu-block regs">Registros</div>
+              </div>
+            </div>
+            <div class="cpu-bus">
+              <span class="bus-label">Bus de datos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: POSICIÓN EN LA CPU -->
+    <section class="info-section alt-section">
+      <div class="info-section-inner">
+        <div class="info-visual order-first">
+          <div class="arch-cards">
+            <div class="arch-card">
+              <div class="arch-card-icon">🧠</div>
+              <div class="arch-card-title">CU</div>
+              <div class="arch-card-desc">Unidad de Control. Dirige las operaciones de la CPU y coordina con la ALU.</div>
+            </div>
+            <div class="arch-card arch-card-active">
+              <div class="arch-card-icon">⚡</div>
+              <div class="arch-card-title">ALU</div>
+              <div class="arch-card-desc">Ejecuta todas las operaciones aritméticas y lógicas del procesador.</div>
+            </div>
+            <div class="arch-card">
+              <div class="arch-card-icon">📦</div>
+              <div class="arch-card-title">Registros</div>
+              <div class="arch-card-desc">Almacenamiento temporal de datos de alta velocidad, directamente accesibles por la ALU.</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-text">
+          <div class="section-tag">Ubicación</div>
+          <h2>¿Dónde está dentro del procesador?</h2>
+          <p>
+            La ALU forma parte del <strong>núcleo de la CPU</strong>, junto con la Unidad de Control (CU) y los registros de propósito general. Estos tres componentes trabajan en estrecha colaboración para ejecutar cada instrucción de un programa.
+          </p>
+          <p>
+            El flujo típico de una instrucción es el siguiente:
+          </p>
+          <ol class="info-list">
+            <li>La CU lee la instrucción desde memoria (fase <em>fetch</em>).</li>
+            <li>La CU decodifica la instrucción y determina qué operación debe ejecutar la ALU.</li>
+            <li>Los operandos se cargan desde los registros hacia las entradas A y B de la ALU.</li>
+            <li>La ALU ejecuta la operación y produce el resultado más las banderas de estado.</li>
+            <li>El resultado se almacena de vuelta en un registro o en memoria.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: OPERACIONES -->
+    <section class="info-section">
+      <div class="section-header centered">
+        <div class="section-tag">Operaciones</div>
+        <h2>¿Qué operaciones realiza la ALU?</h2>
+        <p>Las operaciones se dividen en tres grandes categorías</p>
+      </div>
+      <div class="ops-info-grid">
+        <div class="ops-info-card">
+          <div class="ops-info-header arith">
+            <span class="ops-info-icon">➕</span>
+            <h3>Aritméticas</h3>
+          </div>
+          <ul>
+            <li>
+              <code>ADD</code> — Suma dos operandos. Puede generar acarreo (carry).
+            </li>
+            <li>
+              <code>SUB</code> — Resta el segundo operando al primero. Puede generar préstamo (borrow).
+            </li>
+            <li>
+              <code>MUL</code> — Multiplica los dos operandos. El resultado se trunca a 8 bits.
+            </li>
+          </ul>
+        </div>
+        <div class="ops-info-card">
+          <div class="ops-info-header logic">
+            <span class="ops-info-icon">🔀</span>
+            <h3>Lógicas</h3>
+          </div>
+          <ul>
+            <li>
+              <code>AND</code> — Conjunción bit a bit. Solo activa bits donde ambas entradas son 1.
+            </li>
+            <li>
+              <code>OR</code> — Disyunción bit a bit. Activa bits donde al menos una entrada es 1.
+            </li>
+            <li>
+              <code>XOR</code> — OR exclusivo. Activa bits donde exactamente una entrada es 1.
+            </li>
+            <li>
+              <code>NOT</code> — Inversión bit a bit del operando A. Ignora B.
+            </li>
+          </ul>
+        </div>
+        <div class="ops-info-card">
+          <div class="ops-info-header shift">
+            <span class="ops-info-icon">↔</span>
+            <h3>Desplazamiento y Comparación</h3>
+          </div>
+          <ul>
+            <li>
+              <code>SHL</code> — Shift left: desplaza los bits de A hacia la izquierda B posiciones. Equivale a multiplicar por 2<sup>B</sup>.
+            </li>
+            <li>
+              <code>SHR</code> — Shift right: desplaza hacia la derecha. Equivale a dividir entre 2<sup>B</sup>.
+            </li>
+            <li>
+              <code>CMP</code> — Compara A y B. Establece banderas sin modificar registros. Indica mayor, menor o igualdad.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: BANDERAS -->
+    <section class="info-section alt-section">
+      <div class="section-header centered">
+        <div class="section-tag">Banderas de Estado</div>
+        <h2>¿Cómo funcionan las banderas?</h2>
+        <p>Las banderas (flags) son bits individuales que la ALU actualiza después de cada operación para informar sobre el estado del resultado.</p>
+      </div>
+      <div class="flags-grid">
+        <div class="flag-info-card">
+          <div class="flag-letter">Z</div>
+          <div class="flag-content">
+            <h4>Zero Flag</h4>
+            <p>Se activa cuando el resultado de la operación es exactamente cero.</p>
+            <div class="flag-example">
+              <code>5 - 5 = 0 → Z = 1</code>
+            </div>
+            <p class="flag-use">Uso: detectar igualdad en comparaciones.</p>
+          </div>
+        </div>
+        <div class="flag-info-card">
+          <div class="flag-letter flag-c">C</div>
+          <div class="flag-content">
+            <h4>Carry / Borrow Flag</h4>
+            <p>Se activa cuando hay un acarreo (en suma) o préstamo (en resta) que supera los 8 bits disponibles.</p>
+            <div class="flag-example">
+              <code>200 + 100 = 300 → C = 1 (desborda 8 bits)</code>
+            </div>
+            <p class="flag-use">Uso: aritmética de precisión extendida.</p>
+          </div>
+        </div>
+        <div class="flag-info-card">
+          <div class="flag-letter flag-n">N</div>
+          <div class="flag-content">
+            <h4>Negative Flag</h4>
+            <p>Refleja el bit más significativo (MSB) del resultado. En aritmética con signo, indica que el resultado es negativo.</p>
+            <div class="flag-example">
+              <code>3 - 10 = -7 → N = 1 (MSB activo)</code>
+            </div>
+            <p class="flag-use">Uso: determinar el signo en aritmética con signo.</p>
+          </div>
+        </div>
+        <div class="flag-info-card">
+          <div class="flag-letter flag-v">V</div>
+          <div class="flag-content">
+            <h4>Overflow Flag</h4>
+            <p>Se activa cuando el resultado excede el rango de representación en complemento a dos con signo: [-128, 127].</p>
+            <div class="flag-example">
+              <code>127 + 1 = 128 → V = 1 (desborda rango con signo)</code>
+            </div>
+            <p class="flag-use">Uso: detectar errores en aritmética con signo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: REPRESENTACIÓN BINARIA -->
+    <section class="info-section">
+      <div class="info-section-inner">
+        <div class="info-text">
+          <div class="section-tag">Representación</div>
+          <h2>Representación binaria de 8 bits</h2>
+          <p>
+            Una ALU de 8 bits trabaja con palabras de <strong>8 bits</strong> (un byte). Cada operando puede representarse como un número sin signo (0 a 255) o con signo en complemento a dos (−128 a 127).
+          </p>
+          <p>
+            La diferencia entre ambas interpretaciones radica en cómo se lee el <strong>bit más significativo (MSB)</strong>: en números sin signo es simplemente un 1; en números con signo representa el valor <code>−128</code>.
+          </p>
+        </div>
+        <div class="info-visual">
+          <div class="bits-table">
+            <div class="bits-table-header">
+              <span>Posición</span>
+              <div class="bits-row-header">
+                <span>7</span><span>6</span><span>5</span><span>4</span>
+                <span>3</span><span>2</span><span>1</span><span>0</span>
+              </div>
+            </div>
+            <div class="bits-table-row">
+              <span>Valor sin signo</span>
+              <div class="bits-row-vals">
+                <span>128</span><span>64</span><span>32</span><span>16</span>
+                <span>8</span><span>4</span><span>2</span><span>1</span>
+              </div>
+            </div>
+            <div class="bits-table-row">
+              <span>Valor con signo</span>
+              <div class="bits-row-vals">
+                <span class="neg">-128</span><span>64</span><span>32</span><span>16</span>
+                <span>8</span><span>4</span><span>2</span><span>1</span>
+              </div>
+            </div>
+            <div class="bits-example">
+              <span>Ejemplo: 10110101</span>
+              <div class="bits-row-example">
+                <span class="bit-ex on">1</span>
+                <span class="bit-ex">0</span>
+                <span class="bit-ex on">1</span>
+                <span class="bit-ex on">1</span>
+                <span class="bit-ex">0</span>
+                <span class="bit-ex on">1</span>
+                <span class="bit-ex">0</span>
+                <span class="bit-ex on">1</span>
+              </div>
+              <div class="bits-calc">
+                <span>Sin signo: <strong>181</strong></span>
+                <span>Con signo: <strong>-75</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="info-cta">
+      <div class="info-cta-content">
+        <h2>Pon el conocimiento en práctica</h2>
+        <p>Ahora que conoces la teoría, abre el simulador y experimenta con operaciones reales de 8 bits.</p>
+        <a href="simulador.html" class="btn btn-primary btn-large">
+          <span class="btn-icon">⚙️</span> Abrir Simulador
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <span class="footer-brand">ALU · Simulador Educativo</span>
+      <span class="footer-note">Arquitectura de Computadoras · 8 bits</span>
+    </div>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

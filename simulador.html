@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador ALU · 8 bits</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body class="page-sim">
+
+  <!-- NAVEGACIÓN -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-logo">ALU</span>
+      <span class="nav-subtitle">Simulador Educativo</span>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="informacion.html">Información</a></li>
+      <li><a href="simulador.html" class="active">Simulador</a></li>
+    </ul>
+  </nav>
+
+  <!-- SIM HEADER -->
+  <header class="sim-header">
+    <div class="sim-header-content">
+      <h1>Simulador <span class="accent">ALU</span> <span class="badge-8bit">8 bits</span></h1>
+      <p>Crea registros, elige una operación y observa el resultado en tiempo real.</p>
+    </div>
+    <div class="sim-header-controls">
+      <button class="btn btn-ghost" id="btnRandom" title="Valores aleatorios">🎲 Aleatorio</button>
+      <button class="btn btn-ghost btn-danger-ghost" id="btnReset" title="Reiniciar todo">↺ Reiniciar</button>
+    </div>
+  </header>
+
+  <main class="sim-main">
+
+    <!-- COLUMNA IZQUIERDA: REGISTROS -->
+    <aside class="sim-panel panel-registers">
+      <div class="panel-title">
+        <span class="panel-icon">📦</span>
+        Registros
+      </div>
+
+      <div id="registerList" class="register-list">
+        <!-- Registros generados dinámicamente por JS -->
+      </div>
+
+      <button class="btn btn-add-register" id="btnAddRegister">
+        <span>＋</span> Añadir Registro
+      </button>
+
+      <div class="panel-hint">
+        Puedes añadir tantos registros como necesites. Los valores son de 8 bits (0–255).
+      </div>
+    </aside>
+
+    <!-- COLUMNA CENTRAL: CONFIGURACIÓN ALU -->
+    <section class="sim-panel panel-alu">
+
+      <!-- ENTRADAS -->
+      <div class="alu-inputs-config">
+        <div class="input-config-block">
+          <label class="config-label" for="selectA">Entrada A</label>
+          <select id="selectA" class="config-select">
+            <option value="">— Selecciona registro —</option>
+          </select>
+          <div class="input-preview" id="previewA">
+            <span class="preview-bin" id="previewBinA">--------</span>
+            <span class="preview-dec" id="previewDecA">—</span>
+          </div>
+        </div>
+
+        <div class="input-config-block">
+          <label class="config-label" for="selectB">Entrada B</label>
+          <select id="selectB" class="config-select">
+            <option value="">— Selecciona registro —</option>
+          </select>
+          <div class="input-preview" id="previewB">
+            <span class="preview-bin" id="previewBinB">--------</span>
+            <span class="preview-dec" id="previewDecB">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- OPERACIÓN -->
+      <div class="op-selector-block">
+        <label class="config-label" for="selectOp">Operación ALU</label>
+        <div class="op-buttons" id="opButtons">
+          <button class="op-btn op-arith active" data-op="ADD">ADD</button>
+          <button class="op-btn op-arith" data-op="SUB">SUB</button>
+          <button class="op-btn op-arith" data-op="MUL">MUL</button>
+          <button class="op-btn op-logic" data-op="AND">AND</button>
+          <button class="op-btn op-logic" data-op="OR">OR</button>
+          <button class="op-btn op-logic" data-op="XOR">XOR</button>
+          <button class="op-btn op-logic" data-op="NOT">NOT</button>
+          <button class="op-btn op-shift" data-op="SHL">SHL</button>
+          <button class="op-btn op-shift" data-op="SHR">SHR</button>
+          <button class="op-btn op-compare" data-op="CMP">CMP</button>
+        </div>
+        <div class="op-legend">
+          <span class="op-arith">Aritmética</span>
+          <span class="op-logic">Lógica</span>
+          <span class="op-shift">Desplazamiento</span>
+          <span class="op-compare">Comparación</span>
+        </div>
+      </div>
+
+      <!-- BOTÓN EJECUTAR -->
+      <button class="btn btn-execute" id="btnExecute">
+        <span class="execute-icon">▶</span>
+        Ejecutar operación
+      </button>
+
+      <!-- FLUJO VISUAL -->
+      <div class="data-flow" id="dataFlow">
+        <div class="flow-node flow-reg" id="flowNodeA">
+          <div class="flow-node-label">A</div>
+          <div class="flow-node-value" id="flowValA">??</div>
+          <div class="flow-node-bin" id="flowBinA">--------</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-alu" id="flowAlu">
+          <div class="flow-alu-label">ALU</div>
+          <div class="flow-alu-op" id="flowOp">ADD</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node flow-reg" id="flowNodeB">
+          <div class="flow-node-label">B</div>
+          <div class="flow-node-value" id="flowValB">??</div>
+          <div class="flow-node-bin" id="flowBinB">--------</div>
+        </div>
+        <div class="flow-arrow flow-arrow-down">↓</div>
+        <div class="flow-node flow-output" id="flowOutput">
+          <div class="flow-node-label">Resultado</div>
+          <div class="flow-node-value" id="flowResult">—</div>
+          <div class="flow-node-bin" id="flowResultBin">--------</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- COLUMNA DERECHA: RESULTADOS Y BANDERAS -->
+    <aside class="sim-panel panel-results">
+
+      <!-- RESULTADO -->
+      <div class="result-block">
+        <div class="panel-title">
+          <span class="panel-icon">📊</span>
+          Resultado
+        </div>
+        <div class="result-values">
+          <div class="result-row">
+            <span class="result-label">Decimal</span>
+            <span class="result-value" id="resultDec">—</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Con signo</span>
+            <span class="result-value" id="resultSigned">—</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Hexadecimal</span>
+            <span class="result-value mono" id="resultHex">—</span>
+          </div>
+        </div>
+        <div class="result-binary" id="resultBinary">
+          <div class="bits-display" id="bitsDisplay">
+            <span class="bit-cell" data-index="7">0</span>
+            <span class="bit-cell" data-index="6">0</span>
+            <span class="bit-cell" data-index="5">0</span>
+            <span class="bit-cell" data-index="4">0</span>
+            <span class="bit-cell" data-index="3">0</span>
+            <span class="bit-cell" data-index="2">0</span>
+            <span class="bit-cell" data-index="1">0</span>
+            <span class="bit-cell" data-index="0">0</span>
+          </div>
+          <div class="bits-indices">
+            <span>7</span><span>6</span><span>5</span><span>4</span>
+            <span>3</span><span>2</span><span>1</span><span>0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BANDERAS -->
+      <div class="flags-block">
+        <div class="panel-title">
+          <span class="panel-icon">🚩</span>
+          Banderas de Estado
+        </div>
+        <div class="flags-display">
+          <div class="flag-item" id="flagZ">
+            <div class="flag-indicator">0</div>
+            <div class="flag-name">Z</div>
+            <div class="flag-desc">Zero</div>
+          </div>
+          <div class="flag-item" id="flagC">
+            <div class="flag-indicator">0</div>
+            <div class="flag-name">C</div>
+            <div class="flag-desc">Carry</div>
+          </div>
+          <div class="flag-item" id="flagN">
+            <div class="flag-indicator">0</div>
+            <div class="flag-name">N</div>
+            <div class="flag-desc">Negative</div>
+          </div>
+          <div class="flag-item" id="flagV">
+            <div class="flag-indicator">0</div>
+            <div class="flag-name">V</div>
+            <div class="flag-desc">Overflow</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXPLICACIÓN -->
+      <div class="explanation-block">
+        <div class="panel-title">
+          <span class="panel-icon">💬</span>
+          Explicación
+        </div>
+        <div class="explanation-text" id="explanationText">
+          Selecciona registros y una operación, luego presiona <strong>Ejecutar</strong> para ver el resultado detallado.
+        </div>
+      </div>
+
+      <!-- EJEMPLOS RÁPIDOS -->
+      <div class="examples-block">
+        <div class="panel-title">
+          <span class="panel-icon">⚡</span>
+          Ejemplos rápidos
+        </div>
+        <div class="examples-list">
+          <button class="example-btn" data-a="15" data-b="10" data-op="ADD">15 + 10</button>
+          <button class="example-btn" data-a="200" data-b="100" data-op="ADD">200 + 100 (carry)</button>
+          <button class="example-btn" data-a="42" data-b="58" data-op="SUB">42 − 58 (neg)</button>
+          <button class="example-btn" data-a="170" data-b="204" data-op="AND">170 AND 204</button>
+          <button class="example-btn" data-a="85" data-b="170" data-op="XOR">85 XOR 170</button>
+          <button class="example-btn" data-a="127" data-b="1" data-op="ADD">127 + 1 (overflow)</button>
+          <button class="example-btn" data-a="44" data-b="2" data-op="SHL">44 SHL 2</button>
+          <button class="example-btn" data-a="255" data-b="0" data-op="NOT">NOT 255</button>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <span class="footer-brand">ALU · Simulador Educativo</span>
+      <span class="footer-note">Arquitectura de Computadoras · 8 bits</span>
+    </div>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

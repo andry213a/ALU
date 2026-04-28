@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALU · Unidad Aritmético-Lógica</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body class="page-index">
+
+  <!-- NAVEGACIÓN -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-logo">ALU</span>
+      <span class="nav-subtitle">Simulador Educativo</span>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Inicio</a></li>
+      <li><a href="informacion.html">Información</a></li>
+      <li><a href="simulador.html">Simulador</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Arquitectura de Computadoras</div>
+      <h1 class="hero-title">
+        <span class="hero-title-accent">ALU</span>
+        <br />
+        Unidad<br />Aritmético-Lógica
+      </h1>
+      <p class="hero-description">
+        Explora el corazón computacional de cualquier procesador. Aprende cómo opera, simula sus funciones en 8 bits y comprende las banderas de estado que guían cada decisión lógica.
+      </p>
+      <div class="hero-actions">
+        <a href="simulador.html" class="btn btn-primary">
+          <span class="btn-icon">▶</span> Abrir Simulador
+        </a>
+        <a href="informacion.html" class="btn btn-secondary">
+          Aprender más
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="alu-diagram">
+        <div class="alu-input alu-input-a">
+          <div class="register-block">
+            <span class="reg-label">Entrada A</span>
+            <div class="reg-bits">
+              <span class="bit on">1</span><span class="bit">0</span><span class="bit on">1</span><span class="bit on">1</span>
+              <span class="bit">0</span><span class="bit on">1</span><span class="bit">0</span><span class="bit on">1</span>
+            </div>
+          </div>
+        </div>
+        <div class="alu-input alu-input-b">
+          <div class="register-block">
+            <span class="reg-label">Entrada B</span>
+            <div class="reg-bits">
+              <span class="bit">0</span><span class="bit on">1</span><span class="bit">0</span><span class="bit on">1</span>
+              <span class="bit on">1</span><span class="bit">0</span><span class="bit on">1</span><span class="bit">0</span>
+            </div>
+          </div>
+        </div>
+        <div class="alu-core">
+          <div class="alu-shape">
+            <span class="alu-label">ALU</span>
+            <span class="alu-op-label">ADD</span>
+          </div>
+        </div>
+        <div class="alu-output">
+          <div class="register-block output-block">
+            <span class="reg-label">Resultado</span>
+            <div class="reg-bits">
+              <span class="bit on">1</span><span class="bit on">1</span><span class="bit on">1</span><span class="bit">0</span>
+              <span class="bit on">1</span><span class="bit on">1</span><span class="bit on">1</span><span class="bit on">1</span>
+            </div>
+          </div>
+        </div>
+        <div class="alu-flags-mini">
+          <span class="flag-mini">Z:0</span>
+          <span class="flag-mini on">C:1</span>
+          <span class="flag-mini">N:0</span>
+          <span class="flag-mini">V:0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATS BAR -->
+  <section class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-number">8</span>
+      <span class="stat-label">Bits de operación</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-number">10</span>
+      <span class="stat-label">Operaciones ALU</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-number">4</span>
+      <span class="stat-label">Banderas de estado</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-number">∞</span>
+      <span class="stat-label">Registros dinámicos</span>
+    </div>
+  </section>
+
+  <!-- CARDS DE ACCESO -->
+  <section class="features">
+    <div class="section-header">
+      <h2>Explora la ALU</h2>
+      <p>Dos caminos para entender la Unidad Aritmético-Lógica</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card card-info">
+        <div class="card-icon">📘</div>
+        <h3>Información Teórica</h3>
+        <p>
+          Comprende qué es una ALU, cuál es su rol dentro de la CPU, qué operaciones realiza y cómo funcionan las banderas de estado Z, C, N y V.
+        </p>
+        <ul class="card-list">
+          <li>Arquitectura de la CPU</li>
+          <li>Tipos de operaciones</li>
+          <li>Sistema de banderas</li>
+          <li>Representación binaria</li>
+        </ul>
+        <a href="informacion.html" class="btn btn-card">Ver información →</a>
+      </div>
+      <div class="feature-card card-sim">
+        <div class="card-icon">⚙️</div>
+        <h3>Simulador Interactivo</h3>
+        <p>
+          Crea registros de 8 bits, selecciona operaciones y observa en tiempo real el resultado, la representación binaria y las banderas de estado.
+        </p>
+        <ul class="card-list">
+          <li>Registros dinámicos</li>
+          <li>10 operaciones ALU</li>
+          <li>Banderas Z, C, N, V</li>
+          <li>Flujo visual de datos</li>
+        </ul>
+        <a href="simulador.html" class="btn btn-card btn-card-accent">Abrir simulador →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPERACIONES PREVIEW -->
+  <section class="operations-preview">
+    <div class="section-header">
+      <h2>Operaciones disponibles</h2>
+      <p>La ALU puede realizar operaciones aritméticas y lógicas sobre valores de 8 bits</p>
+    </div>
+    <div class="ops-grid">
+      <div class="op-chip op-arith">ADD</div>
+      <div class="op-chip op-arith">SUB</div>
+      <div class="op-chip op-arith">MUL</div>
+      <div class="op-chip op-logic">AND</div>
+      <div class="op-chip op-logic">OR</div>
+      <div class="op-chip op-logic">XOR</div>
+      <div class="op-chip op-logic">NOT</div>
+      <div class="op-chip op-shift">SHL</div>
+      <div class="op-chip op-shift">SHR</div>
+      <div class="op-chip op-compare">CMP</div>
+    </div>
+    <div class="ops-legend">
+      <span class="legend-item op-arith">Aritmética</span>
+      <span class="legend-item op-logic">Lógica</span>
+      <span class="legend-item op-shift">Desplazamiento</span>
+      <span class="legend-item op-compare">Comparación</span>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>¿Listo para simular?</h2>
+      <p>Abre el simulador y experimenta con la ALU en tiempo real</p>
+      <a href="simulador.html" class="btn btn-primary btn-large">
+        <span class="btn-icon">▶</span> Iniciar Simulador
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <span class="footer-brand">ALU · Simulador Educativo</span>
+      <span class="footer-note">Arquitectura de Computadoras · 8 bits</span>
+    </div>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
